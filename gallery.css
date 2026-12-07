@@ -1,0 +1,24 @@
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 16px;border-radius:999px;font:600 .86rem var(--sans);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--blue)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gwall{columns:4 240px;column-gap:16px}
+.gi{break-inside:avoid;margin:0 0 16px;position:relative;border-radius:var(--r);overflow:hidden;background:var(--stone)}
+.gi button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.gi img{display:block;width:100%;height:auto}
+.gi figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-size:.74rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));opacity:0;transition:.2s;pointer-events:none}
+.gi:hover figcaption,.gi:focus-within figcaption{opacity:1}
+.gi[hidden],.vtile[hidden]{display:none}
+.vstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:980px;margin:40px auto 0}
+.vtile{margin:0}
+.vtile video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000;border-radius:var(--r)}
+.vtile figcaption{margin-top:10px;font-size:.9rem;color:var(--muted);text-align:center}
+.gnote{margin-top:28px;color:var(--muted);font-size:.9rem}
+.lbx{position:fixed;inset:0;z-index:200;background:rgba(10,13,20,.94);display:flex;align-items:center;justify-content:center}
+.lbx[hidden]{display:none}
+.lbx img{max-width:92vw;max-height:80vh;object-fit:contain;border-radius:6px}
+.lbx .lcap{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#d6d9e0;font-size:.9rem;padding:0 60px}
+.lx{position:absolute;border:0;background:rgba(255,255,255,.12);color:#fff;width:46px;height:46px;border-radius:50%;font-size:1.8rem;line-height:1;cursor:pointer}
+.lx:hover{background:rgba(255,255,255,.25)}
+.lx.x{top:18px;right:18px}.lx.p{left:18px;top:50%}.lx.n{right:18px;top:50%}
+@media(max-width:720px){.vstrip{grid-template-columns:1fr;max-width:340px}.gi figcaption{opacity:1}}
