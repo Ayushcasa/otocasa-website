@@ -6,10 +6,20 @@
   var CFG = {
     WEB3FORMS_KEY: "2fcb35c0-4499-4194-aaff-0a2e77c23839",
     NOTION_WORKER: "https://notion-agrautomation-website.agrayush98.workers.dev",
-    WHATSAPP_NUM: "917070703679",
+    WHATSAPP_NUM: "916206439840",   /* AiSensy WhatsApp Business number (chatbot + inbox) */
     /* CRM (AltasOpp) public intake - leave empty until the backend route is deployed */
-    HUB_ENDPOINT: ""   // e.g. https://otocasa-lead-hub.<your-subdomain>.workers.dev
+    /* Set to "https://api.altasopp.com/api/public/leads" ONLY after the CRM route is deployed and this site's origin is allowed there */
+    HUB_ENDPOINT: "https://api.altasopp.com/api/public/leads"
   };
+
+  /* ===== WhatsApp links: prefill a first message that says which page the visitor was on ===== */
+  (function () {
+    var title = document.title.split("|")[0].trim();
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function (a) {
+      if (a.getAttribute("href").indexOf("?") !== -1) return;
+      a.setAttribute("href", a.getAttribute("href") + "?text=" + encodeURIComponent("Hi OTOCASA, I was looking at " + title + " on your website and would like to know more."));
+    });
+  })();
 
   /* ===== Navigation ===== */
   var burger = document.querySelector(".burger");
@@ -114,10 +124,12 @@
         send(CFG.NOTION_WORKER, Object.assign({ source: src, timestamp: new Date().toISOString() }, data))
       ];
       if (CFG.HUB_ENDPOINT) {
-        // Hub stores the lead in AltasOpp CRM and sends it to AiSensy (keys stay server-side)
+        // CRM stores the lead and (with consent) sends the WhatsApp template - keys stay server-side
+        var waEl = document.getElementById("f_wa");
         jobs.push(send(CFG.HUB_ENDPOINT, {
           name: name, phone: phone, email: g("f_email") || "", city: city, state: g("f_state") || "",
           type: g("f_type") || "", services: services || "", website: g("website") || "",
+          wa_consent: !!(waEl && waEl.checked), page: location.pathname, source: src,
           notes: "[" + src + "] Services: " + (services || "-") + " | " + (data["Message"] || "-") + (ref ? " | Ticket " + ref : "")
         }));
       }
